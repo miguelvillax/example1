@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keir Starmer — Curriculum Vitae</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1a3a5c;
+      --primary-light: #2d5f8a;
+      --accent: #c9a84c;
+      --accent-light: #e8d49a;
+      --bg: #f8f6f1;
+      --bg-white: #ffffff;
+      --text: #2c2c2c;
+      --text-light: #6b6b6b;
+      --border: #e2ddd5;
+      --gradient-1: linear-gradient(135deg, #1a3a5c 0%, #2d5f8a 50%, #3a7ab5 100%);
+      --gradient-2: linear-gradient(135deg, #c9a84c 0%, #e8d49a 100%);
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ── Slide Container ── */
+    .slides-wrapper {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 0;
+    }
+
+    /* ── Navigation ── */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      gap: 0.25rem;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-dot.active {
+      background: var(--primary);
+      transform: scale(1.3);
+    }
+
+    .nav-dot:hover { background: var(--primary-light); }
+
+    .nav-dot .tooltip {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-dot:hover .tooltip { opacity: 1; }
+
+    .nav-arrows {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+    }
+
+    .nav-arrows.left { left: 1rem; }
+    .nav-arrows.right { right: 1rem; }
+
+    .nav-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .nav-arrow:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .slide-counter {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      z-index: 100;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Keyboard hint ── */
+    .kb-hint {
+      position: fixed;
+      top: 1.2rem;
+      left: 1.5rem;
+      z-index: 100;
+      font-size: 0.65rem;
+      color: var(--text-light);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .kb-hint kbd {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 0.6rem;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 1 — HERO / INTRO
+       ══════════════════════════════════════════ */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .hero-monogram {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: white;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-monogram::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      color: var(--primary);
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--primary-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--text-light);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gradient-2);
+      border-radius: 2px;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill svg { width: 14px; height: 14px; fill: var(--primary-light); }
+
+    /* ══════════════════════════════════════════
+       SLIDE 2 — CAREER TIMELINE
+       ══════════════════════════════════════════ */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--primary));
+      border-radius: 1px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.4rem;
+      padding-left: 1rem;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      border: 3px solid var(--accent);
+      z-index: 1;
+    }
+
+    .tl-item.highlight::before {
+      background: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--accent-light);
+    }
+
+    .tl-date {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tl-role {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .tl-org {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .tl-desc {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.5;
+      margin-top: 3px;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 3 — KEY ACHIEVEMENTS
+       ══════════════════════════════════════════ */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .achieve-card {
+      background: var(--bg-white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .achieve-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .achieve-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-2);
+    }
+
+    .achieve-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .achieve-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .achieve-card p {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 4 — SKILLS & EXPERTISE
+       ══════════════════════════════════════════ */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .skill-category h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .skill-bar-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .skill-bar-item label span { color: var(--text-light); font-weight: 400; }
+
+    .skill-bar-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--gradient-1);
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-bar-fill.gold { background: var(--gradient-2); }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .expertise-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .expertise-tag.accent {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 5 — EDUCATION
+       ══════════════════════════════════════════ */
+    .edu-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .edu-card {
+      background: var(--bg-white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+    }
+
+    .edu-card .edu-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-card .edu-degree {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .edu-card .edu-date {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+    }
+
+    .edu-card .edu-note {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .edu-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--accent-light);
+      color: var(--primary);
+      margin-top: 0.6rem;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 6 — PUBLICATIONS
+       ══════════════════════════════════════════ */
+    .pub-list {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .pub-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg-white);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+
+    .pub-item:hover { transform: translateX(4px); }
+
+    .pub-year {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 40px;
+      padding-top: 2px;
+    }
+
+    .pub-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .pub-role {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 7 — HONOURS & NOTABLE CASES
+       ══════════════════════════════════════════ */
+    .honours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .honour-list, .cases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .honour-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .honour-year-badge {
+      min-width: 52px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      color: white;
+      border-radius: 6px;
+    }
+
+    .honour-text {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .honour-text strong { color: var(--primary); }
+
+    .case-item {
+      padding: 0.8rem 1rem;
+      background: var(--bg-white);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .case-item h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .case-item p {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .col-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .col-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 8 — CONTACT / CLOSING
+       ══════════════════════════════════════════ */
+    .closing {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .closing-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      max-width: 650px;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .closing-quote::before {
+      content: '\201C';
+      font-size: 4rem;
+      position: absolute;
+      top: -1.5rem;
+      left: -1.2rem;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .closing-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .closing-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .closing-link:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .closing-link svg { width: 18px; height: 18px; }
+
+    .closing-note {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    /* ── Print ── */
+    @media print {
+      .nav-bar, .nav-arrows, .slide-counter, .kb-hint { display: none; }
+      .slide { position: relative; opacity: 1; transform: none; pointer-events: all; page-break-after: always; height: auto; min-height: 100vh; }
+      body { overflow: auto; height: auto; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .skills-layout, .honours-grid { grid-template-columns: 1fr; }
+      .nav-arrows { display: none; }
+      .slide { padding: 1.5rem 1rem 4rem; }
+      .achievements-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.active .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .slide.active .animate-in:nth-child(2) { animation-delay: 0.1s; }
+    .slide.active .animate-in:nth-child(3) { animation-delay: 0.15s; }
+    .slide.active .animate-in:nth-child(4) { animation-delay: 0.2s; }
+    .slide.active .animate-in:nth-child(5) { animation-delay: 0.25s; }
+    .slide.active .animate-in:nth-child(6) { animation-delay: 0.3s; }
+    .slide.active .animate-in:nth-child(7) { animation-delay: 0.35s; }
+
+    /* Progress bar top */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-2);
+      z-index: 200;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slide-counter" id="slideCounter">1 / 8</div>
+  <div class="kb-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or scroll to navigate</div>
+
+  <!-- Arrow Navigation -->
+  <div class="nav-arrows left">
+    <button class="nav-arrow" onclick="changeSlide(-1)" aria-label="Previous slide">&#8592;</button>
+  </div>
+  <div class="nav-arrows right">
+    <button class="nav-arrow" onclick="changeSlide(1)" aria-label="Next slide">&#8594;</button>
+  </div>
+
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- ═══════════ SLIDE 1: HERO ═══════════ -->
+    <div class="slide active" data-slide="0">
+      <div class="slide-inner hero">
+        <div class="hero-monogram animate-in">KS</div>
+        <h1 class="animate-in">Sir Keir Starmer</h1>
+        <div class="hero-subtitle animate-in">KCB &middot; KC &middot; MP</div>
+        <div class="divider-line animate-in"></div>
+        <p class="hero-tagline animate-in">
+          Prime Minister of the United Kingdom. A distinguished legal career spanning human rights advocacy,
+          criminal prosecution, and public service leadership — dedicated to justice, reform, and the rule of law.
+        </p>
+        <div class="hero-stats animate-in">
+          <div class="hero-stat">
+            <div class="hero-stat-number">35+</div>
+            <div class="hero-stat-label">Years in Law<br>& Public Service</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">5</div>
+            <div class="hero-stat-label">Years as Director<br>of Public Prosecutions</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">9</div>
+            <div class="hero-stat-label">Published<br>Works</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">4</div>
+            <div class="hero-stat-label">Consecutive<br>Election Wins</div>
+          </div>
+        </div>
+        <div class="contact-pills animate-in">
+          <div class="pill">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+            London, United Kingdom
+          </div>
+          <div class="pill">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-9 14H7v-7h3v7zm-1.5-8a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10.5 8h-3v-3.5c0-1.1-.9-2-2-2s-2 .9-2 2V17h-3v-7h3v1.2c.5-.8 1.6-1.5 2.5-1.5 2 0 3.5 1.6 3.5 3.5V17z"/></svg>
+            linkedin.com/in/keir-starmer
+          </div>
+          <div class="pill">
+            <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+            MP for Holborn & St Pancras
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 2: CAREER TIMELINE ═══════════ -->
+    <div class="slide" data-slide="1">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Career Timeline</div>
+        <div class="section-sub animate-in">A trajectory from human rights law to the highest office</div>
+        <div class="timeline">
+          <div class="tl-item highlight">
+            <div class="tl-date">July 2024 — Present</div>
+            <div class="tl-role">Prime Minister of the United Kingdom</div>
+            <div class="tl-org">HM Government</div>
+            <div class="tl-desc">Led Labour to a landslide general election victory. First former DPP to serve as PM.</div>
+          </div>
+          <div class="tl-item highlight">
+            <div class="tl-date">April 2020 — July 2024</div>
+            <div class="tl-role">Leader of the Labour Party &amp; Leader of the Opposition</div>
+            <div class="tl-org">The Labour Party</div>
+            <div class="tl-desc">Won leadership with 56.2% first-round support. Reoriented party toward electability and governance.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">October 2016 — April 2020</div>
+            <div class="tl-role">Shadow Secretary of State for Exiting the EU</div>
+            <div class="tl-org">HM Official Opposition</div>
+            <div class="tl-desc">Led Labour's parliamentary response to Brexit negotiations.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">May 2015 — Present</div>
+            <div class="tl-role">Member of Parliament for Holborn &amp; St Pancras</div>
+            <div class="tl-org">UK Parliament</div>
+            <div class="tl-desc">Elected four consecutive times with substantial majorities (up to 70.1%).</div>
+          </div>
+          <div class="tl-item highlight">
+            <div class="tl-date">November 2008 — November 2013</div>
+            <div class="tl-role">Director of Public Prosecutions &amp; Head of CPS</div>
+            <div class="tl-org">Crown Prosecution Service</div>
+            <div class="tl-desc">Led prosecution policy for England &amp; Wales. Modernised operations, reformed sexual abuse procedures, and introduced paperless court hearings.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1990 — 2008</div>
+            <div class="tl-role">Barrister &amp; Queen's Counsel (from 2002)</div>
+            <div class="tl-org">Doughty Street Chambers</div>
+            <div class="tl-desc">Specialised in human rights, criminal defence, and international law. Joint Head of Chambers from 2002.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1987</div>
+            <div class="tl-role">Called to the Bar</div>
+            <div class="tl-org">Middle Temple</div>
+            <div class="tl-desc">Began career as a barrister. Later elected Bencher (2009).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 3: KEY ACHIEVEMENTS ═══════════ -->
+    <div class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Key Achievements</div>
+        <div class="section-sub animate-in">Landmark reforms and prosecutorial excellence</div>
+        <div class="achievements-grid">
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#9878;</div>
+            <h3>Stephen Lawrence Justice</h3>
+            <p>As DPP, applied to quash Gary Dobson's acquittal in the Stephen Lawrence murder case, leading to convictions in January 2012 — a pivotal moment in British legal history.</p>
+          </div>
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#128196;</div>
+            <h3>MPs Expenses Prosecutions</h3>
+            <p>Prosecuted three Labour MPs and one Conservative peer in the parliamentary expenses scandal — all convicted. Demonstrated impartial commitment to public accountability.</p>
+          </div>
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#128200;</div>
+            <h3>CPS Modernisation</h3>
+            <p>Introduced the first paperless court hearing in England and Wales (2011). Drove digital transformation across the Crown Prosecution Service.</p>
+          </div>
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#127758;</div>
+            <h3>International Human Rights</h3>
+            <p>Challenged the death penalty across Uganda, Kenya, Malawi, and the Caribbean. Won the Sydney Elland-Goldsmith Award for outstanding pro bono work (2005).</p>
+          </div>
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#128101;</div>
+            <h3>Violence Against Women Reforms</h3>
+            <p>As DPP, established specialist panels and reformed CPS procedures for handling sexual abuse cases. Published landmark study on false reporting rates.</p>
+          </div>
+          <div class="achieve-card animate-in">
+            <div class="achieve-icon">&#127942;</div>
+            <h3>Landslide Election Victory</h3>
+            <p>Led the Labour Party to a decisive general election victory in July 2024, securing a commanding parliamentary majority after transforming the party's direction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 4: SKILLS & EXPERTISE ═══════════ -->
+    <div class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Skills &amp; Expertise</div>
+        <div class="section-sub animate-in">Core competencies developed across law, prosecution, and government</div>
+        <div class="skills-layout">
+          <div class="skill-category">
+            <h3>Professional Proficiency</h3>
+            <div class="skill-bar-group">
+              <div class="skill-bar-item">
+                <label>Criminal Law &amp; Prosecution <span>Expert</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="98"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <label>Human Rights &amp; International Law <span>Expert</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="96"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <label>Public Policy &amp; Governance <span>Expert</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <label>Organisational Leadership <span>Advanced</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <label>Legislative Drafting &amp; Scrutiny <span>Advanced</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <label>Diplomacy &amp; Negotiation <span>Advanced</span></label>
+                <div class="skill-bar-track"><div class="skill-bar-fill gold" data-width="88"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3>Areas of Expertise</h3>
+            <div class="expertise-tags">
+              <span class="expertise-tag accent">Criminal Justice</span>
+              <span class="expertise-tag accent">Human Rights</span>
+              <span class="expertise-tag accent">Constitutional Law</span>
+              <span class="expertise-tag">European Convention on Human Rights</span>
+              <span class="expertise-tag">Judicial Review</span>
+              <span class="expertise-tag">Death Penalty Abolition</span>
+              <span class="expertise-tag">Police Accountability</span>
+              <span class="expertise-tag">Institutional Reform</span>
+              <span class="expertise-tag">Cross-Party Negotiation</span>
+              <span class="expertise-tag">Public Sector Modernisation</span>
+              <span class="expertise-tag">International Tribunals</span>
+              <span class="expertise-tag">Electoral Strategy</span>
+              <span class="expertise-tag">Counter-Terrorism Law</span>
+              <span class="expertise-tag">Northern Ireland Policing</span>
+              <span class="expertise-tag">Media &amp; Communications</span>
+              <span class="expertise-tag">Assisted Dying Policy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 5: EDUCATION ═══════════ -->
+    <div class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Education</div>
+        <div class="section-sub animate-in">Academic foundation in law from the UK's leading institutions</div>
+        <div class="edu-cards">
+          <div class="edu-card animate-in">
+            <div class="edu-icon">&#127891;</div>
+            <h3>University of Oxford</h3>
+            <div class="edu-degree">Bachelor of Civil Law (BCL)</div>
+            <div class="edu-date">St Edmund Hall &middot; 1985 — 1986</div>
+            <div class="edu-note">Postgraduate law degree from one of the world's leading law faculties</div>
+          </div>
+          <div class="edu-card animate-in">
+            <div class="edu-icon">&#9878;</div>
+            <h3>University of Leeds</h3>
+            <div class="edu-degree">LLB (Hons) — First Class</div>
+            <div class="edu-date">1981 — 1985</div>
+            <div class="edu-badge">First Class Honours</div>
+            <div class="edu-note">Bachelor of Laws with highest honours</div>
+          </div>
+          <div class="edu-card animate-in">
+            <div class="edu-icon">&#127926;</div>
+            <h3>Guildhall School of Music &amp; Drama</h3>
+            <div class="edu-degree">Instrumental Studies</div>
+            <div class="edu-date">Until age 18</div>
+            <div class="edu-note">Trained in flute, piano, recorder, and violin</div>
+          </div>
+          <div class="edu-card animate-in">
+            <div class="edu-icon">&#128218;</div>
+            <h3>Reigate Grammar School</h3>
+            <div class="edu-degree">A-Levels</div>
+            <div class="edu-date">Surrey</div>
+            <div class="edu-note">Mathematics (B), Music (B), Physics (C)</div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <div class="section-sub" style="margin-bottom:0.8rem;">Honorary Degrees</div>
+          <div class="contact-pills" style="justify-content:center;">
+            <div class="pill">University of Essex</div>
+            <div class="pill">University of Leeds</div>
+            <div class="pill">University of East London</div>
+            <div class="pill">London School of Economics</div>
+            <div class="pill">University of Reading</div>
+            <div class="pill">University of Worcester</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 6: PUBLICATIONS ═══════════ -->
+    <div class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Publications</div>
+        <div class="section-sub animate-in">Authored and edited works on human rights, criminal justice, and civil liberties</div>
+        <div class="pub-list">
+          <div class="pub-item animate-in">
+            <div class="pub-year">2005</div>
+            <div><div class="pub-title">Human Rights Manual and Sourcebook for Africa</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">2004</div>
+            <div><div class="pub-title">A Report on the Policing of the Ardoyne Parades 12 July 2004</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">2001</div>
+            <div><div class="pub-title">Blackstone's Human Rights Digest / Criminal Justice, Police Powers and Human Rights</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">1999</div>
+            <div><div class="pub-title">European Human Rights Law: The Human Rights Act 1998 and the European Convention</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">1999</div>
+            <div><div class="pub-title">Miscarriages of Justice: A Review of Justice in Error</div><div class="pub-role">Editor</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">1998</div>
+            <div><div class="pub-title">Signing Up for Human Rights</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">1996</div>
+            <div><div class="pub-title">The Three Pillars of Liberty: Political Rights and Freedoms in the United Kingdom</div><div class="pub-role">Author</div></div>
+          </div>
+          <div class="pub-item animate-in">
+            <div class="pub-year">1993</div>
+            <div><div class="pub-title">Justice in Error</div><div class="pub-role">Editor (with Clive Walker)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 7: HONOURS & NOTABLE CASES ═══════════ -->
+    <div class="slide" data-slide="6">
+      <div class="slide-inner">
+        <div class="section-title animate-in">Honours &amp; Notable Cases</div>
+        <div class="section-sub animate-in">Recognition and landmark legal work</div>
+        <div class="honours-grid">
+          <div>
+            <div class="col-heading">Honours &amp; Awards</div>
+            <div class="honour-list">
+              <div class="honour-item">
+                <div class="honour-year-badge">2014</div>
+                <div class="honour-text"><strong>Knight Commander of the Order of the Bath (KCB)</strong> — for services to law and criminal justice</div>
+              </div>
+              <div class="honour-item">
+                <div class="honour-year-badge">2007</div>
+                <div class="honour-text"><strong>QC of the Year</strong> — Human Rights &amp; Public Law (Chambers &amp; Partners)</div>
+              </div>
+              <div class="honour-item">
+                <div class="honour-year-badge">2005</div>
+                <div class="honour-text"><strong>Sydney Elland-Goldsmith Award</strong> — Bar Council, for pro bono death penalty work</div>
+              </div>
+              <div class="honour-item">
+                <div class="honour-year-badge">2002</div>
+                <div class="honour-text"><strong>Appointed Queen's Counsel</strong> — at age 39, in recognition of senior standing</div>
+              </div>
+              <div class="honour-item">
+                <div class="honour-year-badge">2009</div>
+                <div class="honour-text"><strong>Bencher, Middle Temple</strong> — elected to the governing body of his Inn of Court</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="col-heading">Notable Cases</div>
+            <div class="cases-list">
+              <div class="case-item">
+                <h4>Stephen Lawrence Murder</h4>
+                <p>Applied to quash acquittal, leading to convictions (2012)</p>
+              </div>
+              <div class="case-item">
+                <h4>McLibel Case</h4>
+                <p>Assisted defendants through English courts and ECHR</p>
+              </div>
+              <div class="case-item">
+                <h4>Croatia v. Serbia (ICJ)</h4>
+                <p>Represented Croatia at International Court of Justice genocide hearings (2014)</p>
+              </div>
+              <div class="case-item">
+                <h4>Operation Yewtree</h4>
+                <p>Oversaw investigation reforms following the Savile revelations</p>
+              </div>
+              <div class="case-item">
+                <h4>2011 England Riots</h4>
+                <p>Prioritised rapid prosecutions to restore public order</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SLIDE 8: CLOSING ═══════════ -->
+    <div class="slide" data-slide="7">
+      <div class="slide-inner closing">
+        <div class="hero-monogram animate-in" style="width:90px;height:90px;font-size:2.2rem;">KS</div>
+        <div class="closing-quote animate-in">
+          A career built on the conviction that justice, integrity, and public service are the foundations of a better society.
+        </div>
+        <div class="divider-line animate-in"></div>
+        <div class="section-title animate-in" style="font-size:1.4rem;">Get in Touch</div>
+        <div class="closing-links animate-in">
+          <a class="closing-link" href="https://www.linkedin.com/in/keir-starmer/" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-9 14H7v-7h3v7zm-1.5-8a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10.5 8h-3v-3.5c0-1.1-.9-2-2-2s-2 .9-2 2V17h-3v-7h3v1.2c.5-.8 1.6-1.5 2.5-1.5 2 0 3.5 1.6 3.5 3.5V17z"/></svg>
+            LinkedIn
+          </a>
+          <a class="closing-link" href="https://www.parliament.uk/biographies/commons/keir-starmer/4514" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+            Parliament Profile
+          </a>
+          <a class="closing-link" href="https://www.gov.uk/government/people/keir-starmer" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            GOV.UK
+          </a>
+        </div>
+        <p class="closing-note animate-in">
+          References and additional materials available upon request.<br>
+          This CV was last updated March 2026.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Bottom Navigation ── -->
+  <nav class="nav-bar" id="navBar">
+    <div class="nav-dot active" data-goto="0"><span class="tooltip">Introduction</span></div>
+    <div class="nav-dot" data-goto="1"><span class="tooltip">Career Timeline</span></div>
+    <div class="nav-dot" data-goto="2"><span class="tooltip">Achievements</span></div>
+    <div class="nav-dot" data-goto="3"><span class="tooltip">Skills</span></div>
+    <div class="nav-dot" data-goto="4"><span class="tooltip">Education</span></div>
+    <div class="nav-dot" data-goto="5"><span class="tooltip">Publications</span></div>
+    <div class="nav-dot" data-goto="6"><span class="tooltip">Honours & Cases</span></div>
+    <div class="nav-dot" data-goto="7"><span class="tooltip">Contact</span></div>
+  </nav>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    const counter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    let current = 0;
+    let isAnimating = false;
+
+    function goToSlide(index) {
+      if (index === current || isAnimating || index < 0 || index >= slides.length) return;
+      isAnimating = true;
+
+      const direction = index > current ? 1 : -1;
+      const prev = slides[current];
+      const next = slides[index];
+
+      // Exit current
+      prev.classList.remove('active');
+      prev.classList.add(direction > 0 ? 'exit-left' : '');
+      prev.style.transform = direction > 0 ? 'translateX(-60px)' : 'translateX(60px)';
+      prev.style.opacity = '0';
+
+      // Enter next
+      next.style.transform = direction > 0 ? 'translateX(60px)' : 'translateX(-60px)';
+      next.style.opacity = '0';
+
+      requestAnimationFrame(() => {
+        next.classList.add('active');
+        next.style.transform = '';
+        next.style.opacity = '';
+      });
+
+      // Update dots
+      dots.forEach(d => d.classList.remove('active'));
+      dots[index].classList.add('active');
+
+      // Update counter
+      counter.textContent = `${index + 1} / ${slides.length}`;
+
+      // Update progress
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+
+      // Animate skill bars if on skills slide
+      if (index === 3) animateSkillBars();
+
+      current = index;
+      setTimeout(() => {
+        prev.classList.remove('exit-left');
+        isAnimating = false;
+      }, 500);
+    }
+
+    function changeSlide(delta) {
+      goToSlide(current + delta);
+    }
+
+    // Dot click
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.goto)));
+    });
+
+    // Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); changeSlide(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+    });
+
+    // Mouse wheel
+    let wheelTimeout;
+    document.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      clearTimeout(wheelTimeout);
+      wheelTimeout = setTimeout(() => {
+        if (e.deltaY > 0) changeSlide(1);
+        else changeSlide(-1);
+      }, 80);
+    }, { passive: false });
+
+    // Touch swipe
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        changeSlide(dx < 0 ? 1 : -1);
+      } else if (Math.abs(dy) > 50) {
+        changeSlide(dy < 0 ? 1 : -1);
+      }
+    });
+
+    // Skill bar animation
+    function animateSkillBars() {
+      document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+
+    // Init progress bar
+    progressBar.style.width = `${(1 / slides.length) * 100}%`;
+  </script>
+
+</body>
+</html>
